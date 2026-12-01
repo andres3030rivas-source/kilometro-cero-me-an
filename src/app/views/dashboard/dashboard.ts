@@ -19,7 +19,6 @@ import { TablaTanqueosComponent } from '../components/tabla-tanqueos/tabla-tanqu
     RouterLink,
       DatePipe,
   DecimalPipe,
-
   ],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',

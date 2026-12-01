@@ -1,14 +1,18 @@
-import mysql from 'mysql2/promise';
+
+import mongoose from 'mongoose';
 import 'dotenv/config';
 
-export const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  port: Number(process.env.DB_PORT || 3306),
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'control_combustible',
-  waitForConnections: true,
-  connectionLimit: 10,
-  decimalNumbers: true,
-  timezone: 'Z'
-});
+export async function conectarDB() {
+  try {
+    if (!process.env.MONGODB_URI) {
+      throw new Error('Falta configurar la variable MONGODB_URI');
+    }
+
+    await mongoose.connect(process.env.MONGODB_URI);
+
+    console.log('MongoDB conectado correctamente');
+  } catch (error) {
+    console.error('Error al conectar con MongoDB:', error.message);
+    throw error;
+  }
+}

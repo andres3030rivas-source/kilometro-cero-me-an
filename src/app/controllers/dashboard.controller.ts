@@ -195,8 +195,7 @@ this.combustible.preciosExternos()
           }
 
           this.cargando.set(true);
-          this.combustible.reporte().pipe(take(1)).subscribe({ next: reporte => this.reporteUsuario.set(reporte), error: error => console.warn('No se pudo cargar el reporte:', error) });
-          this.mensajeError.set(null);
+          void this.cargarReporte();
           this.lecturaFallida.set(false);
           return of(usuario).pipe(
             filter(
@@ -282,6 +281,7 @@ this.combustible.preciosExternos()
     this.mensajeExito.set(null);
     try {
       await this.combustible.guardar(tanqueo);
+      await this.cargarReporte();
       this.mostrarExito('Tanqueo guardado correctamente');
       this.formulario.reset({
         fecha,
@@ -416,6 +416,18 @@ this.combustible.preciosExternos()
    * Actualiza las métricas en vivo usando el tanqueo de odómetro inmediatamente menor.
    * @returns No retorna un valor; publica el nuevo resultado calculado.
    */
+  private async cargarReporte(): Promise<void> {
+  try {
+    const reporte = await firstValueFrom(
+      this.combustible.reporte().pipe(take(1))
+    );
+
+    this.reporteUsuario.set(reporte);
+  } catch (error) {
+    console.error('No se pudo cargar el reporte:', error);
+    this.reporteUsuario.set(null);
+  }
+}
   private actualizarVistaPrevia(): void {
     const { litros, precioPorLitro, odometro } = this.formulario.getRawValue();
     const litrosValidos = litros !== null && litros > 0;

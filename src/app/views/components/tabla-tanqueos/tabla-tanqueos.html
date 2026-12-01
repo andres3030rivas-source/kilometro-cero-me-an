@@ -19,7 +19,7 @@
       } @else {
         @for (registro of registros; track registro.id) {
           <tr>
-            <td class="date-cell">{{ registro.fecha | date:'mediumDate' }}</td>
+          <td class="date-cell">{{ registro.fecha | date:'dd/MM/yyyy':'UTC' }}</td>
             <td>{{ registro.litros | number:'1.1-2' }} L</td>
             <td>${{ registro.precioPorLitro | number:'1.0-0' }}</td>
             <td class="cost-cell">${{ registro.costoCarga | number:'1.0-0' }}</td>
