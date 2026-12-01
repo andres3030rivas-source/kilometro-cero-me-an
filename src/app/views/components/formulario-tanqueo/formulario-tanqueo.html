@@ -1,0 +1,141 @@
+<section class="entry-panel" aria-labelledby="entry-title">
+  <div class="panel-heading">
+    <div>
+      <p class="section-kicker">NUEVO REGISTRO</p>
+      <h2 id="entry-title">Cargar combustible</h2>
+    </div>
+    <span class="entry-index" aria-hidden="true">01</span>
+  </div>
+
+  <form [formGroup]="controller.formulario" (ngSubmit)="controller.guardar()" novalidate>
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="form-label" for="fecha">Fecha del tanqueo</label>
+        <input
+          id="fecha"
+          class="form-control"
+          type="date"
+          formControlName="fecha"
+          [class.is-invalid]="controller.formulario.controls.fecha.touched && controller.formulario.controls.fecha.invalid"
+        />
+        @if (controller.formulario.controls.fecha.touched && controller.formulario.controls.fecha.invalid) {
+          <div class="invalid-feedback">Selecciona la fecha del tanqueo.</div>
+        }
+      </div>
+      <div class="col-6">
+        <label class="form-label" for="litros">Litros</label>
+        <div class="input-group">
+          <input
+            id="litros"
+            class="form-control"
+            type="number"
+            min="0.01"
+            step="0.01"
+            inputmode="decimal"
+            formControlName="litros"
+            [class.is-invalid]="controller.formulario.controls.litros.touched && controller.formulario.controls.litros.invalid"
+            placeholder="0,00"
+          />
+          <span class="input-group-text">L</span>
+          @if (controller.formulario.controls.litros.touched && controller.formulario.controls.litros.invalid) {
+            <div class="invalid-feedback">Ingresa una cantidad mayor que cero.</div>
+          }
+        </div>
+      </div>
+      <div class="col-6">
+        <label class="form-label" for="precio">Precio por litro</label>
+        <div class="input-group">
+          <span class="input-group-text">$</span>
+          <input
+            id="precio"
+            class="form-control"
+            type="number"
+            min="0.01"
+            step="1"
+            inputmode="decimal"
+            formControlName="precioPorLitro"
+            [class.is-invalid]="controller.formulario.controls.precioPorLitro.touched && controller.formulario.controls.precioPorLitro.invalid"
+            placeholder="0"
+          />
+          @if (controller.formulario.controls.precioPorLitro.touched && controller.formulario.controls.precioPorLitro.invalid) {
+            <div class="invalid-feedback">El precio debe ser mayor que cero.</div>
+          }
+        </div>
+      </div>
+      <div class="col-12">
+        <label class="form-label" for="odometro">Odómetro actual</label>
+        <div class="input-group">
+          <input
+            id="odometro"
+            class="form-control"
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+            formControlName="odometro"
+            [class.is-invalid]="controller.formulario.controls.odometro.touched && controller.formulario.controls.odometro.invalid"
+            placeholder="Kilómetros del vehículo"
+            aria-describedby="odometro-help odometro-error"
+          />
+          <span class="input-group-text">km</span>
+          @if (controller.formulario.controls.odometro.touched && controller.formulario.controls.odometro.invalid) {
+            <div id="odometro-error" class="invalid-feedback">
+              @if (controller.formulario.controls.odometro.hasError('odometroNoCreciente')) {
+                Debe ser mayor al odómetro del último tanqueo.
+              } @else {
+                Ingresa el odómetro actual del vehículo.
+              }
+            </div>
+          }
+        </div>
+        <div id="odometro-help" class="form-text">Usa la lectura que aparece en el tablero.</div>
+      </div>
+    </div>
+
+    <div class="preview-block" aria-live="polite">
+      <div class="preview-heading"><span>Estimado de esta carga</span><span>EN VIVO</span></div>
+      <div class="preview-values">
+        <div>
+          <span class="preview-label">Costo</span>
+          <strong>${{ controller.vistaPrevia().costoCarga | number:'1.0-0' }}</strong>
+        </div>
+        <div>
+          <span class="preview-label">Consumo</span>
+          <strong>
+            @if (controller.vistaPrevia().consumo === null) {
+              N/A
+            } @else {
+              {{ controller.vistaPrevia().consumo | number:'1.1-2' }} <small>km/L</small>
+            }
+          </strong>
+        </div>
+        <div>
+          <span class="preview-label">Costo por km</span>
+          <strong>
+            @if (controller.vistaPrevia().costoPorKm === null) {
+              N/A
+            } @else {
+              ${{ controller.vistaPrevia().costoPorKm | number:'1.0-0' }}
+            }
+          </strong>
+        </div>
+      </div>
+    </div>
+
+    @if (controller.mensajeError()) {
+      <div class="alert alert-danger py-2 mt-3 mb-0" role="alert">{{ controller.mensajeError() }}</div>
+    }
+    @if (controller.mensajeExito()) {
+      <div class="alert alert-success py-2 mt-3 mb-0" role="status">{{ controller.mensajeExito() }}</div>
+    }
+
+    <button class="btn btn-success w-100 save-button" type="submit" [disabled]="controller.guardando()">
+      @if (controller.guardando() || controller.cargandoEjemplos()) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+        Guardando...
+      } @else {
+        Guardar tanqueo
+      }
+    </button>
+  </form>
+</section>

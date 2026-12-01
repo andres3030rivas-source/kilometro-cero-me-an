@@ -1,0 +1,129 @@
+<div class="dashboard-shell">
+  <header class="topbar">
+    <a class="brand-lockup" routerLink="/dashboard" aria-label="Kilómetro Cero, panel">
+      <span class="brand-mark" aria-hidden="true">K<span>0</span></span>
+      <span>Kilómetro Cero</span>
+    </a>
+    <a class="nav-link" routerLink="/estaciones">
+  Estaciones de servicio
+</a>
+    <div class="account-actions">
+      <span class="account-caption">Sesión activa</span>
+      <strong class="account-name">{{ controller.nombreUsuario() }}</strong>
+      <span class="topbar-divider" aria-hidden="true"></span>
+      <button class="logout-button" type="button" (click)="controller.cerrarSesion()">
+        <span aria-hidden="true">↗</span> Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+    <section class="page-heading" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">TU VEHÍCULO · REGISTRO PERSONAL</p>
+        <h1 id="page-title">Control de combustible</h1>
+        <p class="page-subtitle">Un registro claro de lo que cargas y de lo que recorres.</p>
+      </div>
+      <div class="heading-actions">
+        <button
+          class="btn btn-outline-success btn-sm sample-button"
+          type="button"
+          (click)="controller.cargarDatosEjemplo()"
+          [disabled]="controller.cargando() || controller.lecturaFallida() || controller.cargandoEjemplos() || controller.guardando()"
+        >
+          @if (controller.cargandoEjemplos()) {
+            <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            Cargando ejemplos...
+          } @else {
+            Cargar datos de ejemplo
+          }
+        </button>
+        <div class="live-indicator"><span aria-hidden="true"></span> Historial actualizado</div>
+      </div>
+    </section>
+
+    @if (controller.mensajeError()) {
+      <div class="alert alert-danger" role="alert">{{ controller.mensajeError() }}</div>
+    }
+    @if (controller.mensajeExito()) {
+      <div class="alert alert-success" role="status">{{ controller.mensajeExito() }}</div>
+    }
+
+    @if (controller.reporteUsuario(); as reporte) {
+      <section class="report-section" aria-label="Reporte personalizado de usuario">
+        <div class="section-heading"><div><p class="section-kicker">REPORTE PERSONALIZADO</p><h2>Resumen de tu cuenta</h2></div></div>
+        <div class="row g-3 mb-4">
+          <div class="col-md-3"><div class="card h-100 p-3"><small>Usuario autenticado</small><strong>{{ reporte.nombre }}</strong></div></div>
+          <div class="col-md-3"><div class="card h-100 p-3"><small>Correo electrónico</small><strong>{{ reporte.correo }}</strong></div></div>
+          <div class="col-md-3"><div class="card h-100 p-3"><small>Último registro almacenado</small><strong>{{ reporte.ultimoRegistro || 'Sin registros' }}</strong></div></div>
+          <div class="col-md-3"><div class="card h-100 p-3"><small>Total de registros propios</small><strong>{{ reporte.totalRegistros }}</strong></div></div>
+        </div>
+      </section>
+    }
+
+    <app-cards-resumen [resumen]="controller.resumen()" />
+   @if (controller.preciosExternos().length) {
+  <section class="report-section mt-3" aria-label="Precios actuales de combustibles en Colombia">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">PRECIOS DE REFERENCIA</p>
+        <h2>Combustibles en Colombia</h2>
+      </div>
+      <span class="report-note">Fuente: API externa</span>
+    </div>
+
+    <div class="row g-3">
+      @for (combustible of controller.preciosExternos(); track combustible.tipo) {
+        <div class="col-md-3 col-sm-6">
+          <div class="card h-100 p-3">
+            <small class="text-muted">{{ combustible.tipo }}</small>
+            <strong class="fs-5">
+              {{ controller.monedaPrecios() }} {{ combustible.precio | number:'1.0-2' }}
+            </strong>
+            <small class="text-muted">Por {{ combustible.unidad }}</small>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (controller.fechaPrecios()) {
+      <p class="text-muted small mt-2">
+        Última actualización: {{ controller.fechaPrecios() | date:'dd/MM/yyyy HH:mm' }}
+      </p>
+    }
+
+    @if (controller.fuentesPrecios().length) {
+      <p class="text-muted small">
+        Fuentes: {{ controller.fuentesPrecios().join(', ') }}
+      </p>
+    }
+  </section>
+}
+
+    <div class="workspace-grid">
+      <app-formulario-tanqueo />
+      <section class="history-panel" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">ACTIVIDAD RECIENTE</p>
+            <h2 id="history-title">Historial de tanqueos</h2>
+          </div>
+          <span class="record-count">{{ controller.registros().length }} registros</span>
+        </div>
+        <app-tabla-tanqueos [registros]="controller.registros()" [cargando]="controller.cargando()" />
+      </section>
+    </div>
+
+    <section class="report-section" aria-labelledby="report-title">
+      <div class="section-heading report-heading">
+        <div>
+          <p class="section-kicker">LECTURA DEL VEHÍCULO</p>
+          <h2 id="report-title">Tu recorrido, en perspectiva</h2>
+        </div>
+        <span class="report-note">Los gráficos se actualizan con cada registro</span>
+      </div>
+      <app-grafico-consumo />
+    </section>
+    <footer class="dashboard-footer">Kilómetro Cero <span>·</span> Datos privados de tu cuenta</footer>
+  </main>
+</div>

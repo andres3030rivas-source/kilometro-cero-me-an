@@ -1,0 +1,32 @@
+<section class="charts-grid" aria-label="Reporte gráfico de combustible">
+  <article class="chart-panel">
+    <div class="chart-heading">
+      <div><p class="chart-kicker">EFICIENCIA</p><h3>Consumo por tanqueo</h3></div>
+      <span class="chart-unit">km/L</span>
+    </div>
+    <div class="chart-canvas">
+      <canvas
+        baseChart
+        [type]="'line'"
+        [data]="controller.datosConsumo()"
+        [options]="controller.opcionesConsumo"
+        aria-label="Gráfico de líneas del consumo en kilómetros por litro a lo largo del tiempo"
+      ></canvas>
+    </div>
+  </article>
+  <article class="chart-panel">
+    <div class="chart-heading">
+      <div><p class="chart-kicker">GASTO</p><h3>Costo de cada carga</h3></div>
+      <span class="chart-unit">COP</span>
+    </div>
+    <div class="chart-canvas">
+      <canvas
+        baseChart
+        [type]="'bar'"
+        [data]="controller.datosCostos()"
+        [options]="controller.opcionesCostos"
+        aria-label="Gráfico de barras del costo de cada carga por fecha"
+      ></canvas>
+    </div>
+  </article>
+</section>

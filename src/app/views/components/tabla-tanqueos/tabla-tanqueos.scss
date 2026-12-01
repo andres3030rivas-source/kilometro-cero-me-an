@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+.table {
+  min-width: 760px;
+  --bs-table-bg: transparent;
+  --bs-table-border-color: #edf0eb;
+  color: #354139;
+  font-size: 12px;
+}
+
+thead th {
+  padding: 13px 15px;
+  background: #f7f8f5;
+  color: #78837b;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 14px 15px;
+  white-space: nowrap;
+}
+
+.date-cell {
+  color: #55635a;
+}
+
+.cost-cell {
+  color: #1f4939;
+  font-weight: 700;
+}
+
+.consumption-value {
+  color: #28634f;
+  font-weight: 600;
+}
+
+.not-available {
+  color: #9aa39c;
+}
+
+.empty-state {
+  padding: 36px 18px;
+  color: #77837a;
+  text-align: center;
+  white-space: normal;
+}
+
+.delete-button {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #9a6254;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.delete-button:hover,
+.delete-button:focus-visible {
+  border-color: #f0d5ce;
+  background: #fff3f0;
+  color: #b64c35;
+}

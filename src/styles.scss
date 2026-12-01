@@ -1,0 +1,40 @@
+:root {
+	--fuel-ink: #1e2924;
+	--fuel-muted: #748078;
+	--fuel-green: #28634f;
+	--fuel-lime: #d6e77b;
+	--fuel-coral: #e87956;
+	--fuel-paper: #f3f5ef;
+	--fuel-line: #e3e8e0;
+	color-scheme: light;
+}
+
+html,
+body {
+	min-height: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--fuel-paper);
+	color: var(--fuel-ink);
+	font-family: 'DM Sans', sans-serif;
+	-webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+	font: inherit;
+}
+
+.btn-success {
+	--bs-btn-bg: var(--fuel-green);
+	--bs-btn-border-color: var(--fuel-green);
+	--bs-btn-hover-bg: #1e4d3d;
+	--bs-btn-hover-border-color: #1e4d3d;
+	--bs-btn-active-bg: #1e4d3d;
+}
+
+.text-secondary {
+	color: var(--fuel-muted) !important;
+}

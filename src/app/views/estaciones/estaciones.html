@@ -1,0 +1,151 @@
+<div class="estaciones-page">
+  <header class="page-header">
+    <div>
+      <a routerLink="/dashboard" class="back-link">← Volver al dashboard</a>
+      <h1>Consulta de estaciones y precios</h1>
+      <p>Consulta estaciones de servicio y precios disponibles según su ubicación.</p>
+    </div>
+  </header>
+
+  <section class="search-panel">
+    <h2>Filtros de búsqueda</h2>
+
+    @if (cargandoConfiguracion) {
+      <p>Cargando países disponibles...</p>
+    } @else {
+      <div class="filters-grid">
+        <label>
+          País
+          <select [(ngModel)]="pais" (ngModelChange)="cambiarPais()">
+            @for (item of paises; track item.code) {
+              <option [value]="item.code">{{ item.name }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Combustible
+ <select
+  [(ngModel)]="combustible"
+  (ngModelChange)="cambiarCombustible()"
+  [disabled]="cargandoCombustibles || combustiblesDisponibles.length === 0"
+>
+    @for (codigo of combustiblesDisponibles; track codigo) {
+      <option [value]="codigo">{{ codigo }}</option>
+    }
+  </select>
+
+
+@if (cargandoCombustibles) {
+  <p>Consultando combustibles disponibles...</p>
+}
+
+@if (mensajeCombustibles) {
+  <p class="mensaje-error">{{ mensajeCombustibles }}</p>
+}
+
+        </label>
+
+        <label>
+          Latitud
+          <input type="number" step="any" [(ngModel)]="latitud" />
+        </label>
+
+        <label>
+          Longitud
+          <input type="number" step="any" [(ngModel)]="longitud" />
+        </label>
+
+        <label>
+          Radio de búsqueda (km)
+          <input type="number" min="1" max="100" [(ngModel)]="radio" />
+        </label>
+
+        <label>
+          Cantidad máxima
+          <input type="number" min="1" max="100" [(ngModel)]="limite" />
+        </label>
+      </div>
+
+      <p class="help-text">
+        Las coordenadas determinan la ubicación consultada. Ajusta la latitud y
+        longitud según la ciudad del país seleccionado.
+      </p>
+
+      <button
+        type="button"
+        class="search-button"
+        (click)="buscar()"
+        [disabled]="cargando"
+      >
+        {{ cargando ? 'Buscando...' : 'Buscar estaciones' }}
+      </button>
+    }
+  </section>
+
+  @if (mensajeError) {
+    <div class="error-message">{{ mensajeError }}</div>
+  }
+
+  @if (mensaje) {
+    <div class="info-message">{{ mensaje }}</div>
+  }
+
+ @if (estaciones.length > 0) {
+  <section class="results-section">
+    <div class="results-heading">
+      <div>
+        <h2>Estaciones encontradas</h2>
+        <p>
+          Resultados para {{ combustible }} en {{ pais }}
+        </p>
+      </div>
+      <span>{{ estaciones.length }} resultados</span>
+    </div>
+
+    <div class="stations-grid">
+      @for (estacion of estaciones; track estacion.id) {
+        <article class="station-card">
+          <div class="station-heading">
+            <div>
+              <h3>{{ estacion.name }}</h3>
+              <span class="station-brand">{{ estacion.brand }}</span>
+            </div>
+            <span class="fuel-badge">
+              {{ estacion.fuelType }}
+            </span>
+          </div>
+
+          <p class="station-address">
+            {{ estacion.address || 'Dirección no disponible' }}
+          </p>
+
+          <p class="station-city">{{ estacion.city }}</p>
+
+          <div class="price-section">
+            <span>Precio de {{ estacion.fuelType }}</span>
+            <strong>
+              {{ estacion.currency }}
+              {{ estacion.price | number:'1.2-3' }}
+            </strong>
+          </div>
+
+          <div class="station-details">
+            <span>
+              Distancia: {{ estacion.distanceKm | number:'1.1-2' }} km
+            </span>
+            <span>
+              Reportado:
+              {{ estacion.reportedAt ? (estacion.reportedAt | date:'dd/MM/yyyy HH:mm') : 'Sin fecha' }}
+            </span>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+}
+  <footer class="data-source">
+    Datos de estaciones y precios proporcionados por Pumperly.
+    La disponibilidad depende de la cobertura de cada país.
+  </footer>
+</div>

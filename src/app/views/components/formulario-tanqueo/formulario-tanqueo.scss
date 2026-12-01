@@ -1,0 +1,137 @@
+.entry-panel {
+  padding: 27px;
+  border: 1px solid #e1e7df;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.section-kicker {
+  margin: 0 0 7px;
+  color: #8a948c;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.entry-index {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf3d3;
+  color: #28634f;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.form-label {
+  margin-bottom: 6px;
+  color: #455149;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-control,
+.input-group-text {
+  min-height: 43px;
+  border-color: #dce3dc;
+  font-size: 13px;
+}
+
+.input-group-text {
+  background: #f6f8f4;
+  color: #68756c;
+}
+
+.input-group .invalid-feedback {
+  order: 3;
+}
+
+.form-text {
+  color: #8b958e;
+  font-size: 11px;
+}
+
+.preview-block {
+  margin-top: 23px;
+  padding: 15px 16px 16px;
+  border-radius: 6px;
+  background: #f3f6e9;
+}
+
+.preview-heading {
+  display: flex;
+  justify-content: space-between;
+  color: #556258;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.preview-heading span:last-child {
+  color: #738751;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.preview-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.preview-values > div {
+  min-width: 0;
+}
+
+.preview-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #7a857a;
+  font-size: 10px;
+}
+
+.preview-values strong {
+  color: #203b2f;
+  font-size: clamp(13px, 1.2vw, 17px);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.preview-values small {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.save-button {
+  min-height: 45px;
+  margin-top: 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  .entry-panel {
+    padding: 20px 17px;
+  }
+
+  .preview-values {
+    gap: 5px;
+  }
+}

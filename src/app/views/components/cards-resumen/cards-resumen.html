@@ -1,0 +1,22 @@
+<section class="summary-grid" aria-label="Resumen del vehículo">
+  <article class="summary-item summary-spend">
+    <div class="summary-top"><span class="summary-label">Total gastado</span><span class="summary-symbol" aria-hidden="true">$</span></div>
+    <strong>${{ resumen.totalGastado | number:'1.0-0' }}</strong>
+    <span class="summary-foot">en combustible registrado</span>
+  </article>
+  <article class="summary-item summary-liters">
+    <div class="summary-top"><span class="summary-label">Combustible</span><span class="summary-symbol" aria-hidden="true">L</span></div>
+    <strong>{{ resumen.totalLitros | number:'1.1-2' }} <small>L</small></strong>
+    <span class="summary-foot">litros en total</span>
+  </article>
+  <article class="summary-item summary-consumption">
+    <div class="summary-top"><span class="summary-label">Consumo promedio</span><span class="summary-symbol" aria-hidden="true">↗</span></div>
+    <strong>@if (resumen.consumoPromedio === null) { N/A } @else { {{ resumen.consumoPromedio | number:'1.1-2' }} <small>km/L</small> }</strong>
+    <span class="summary-foot">rendimiento calculado</span>
+  </article>
+  <article class="summary-item summary-distance">
+    <div class="summary-top"><span class="summary-label">Costo promedio</span><span class="summary-symbol" aria-hidden="true">⌁</span></div>
+    <strong>@if (resumen.costoPromedioPorKm === null) { N/A } @else { ${{ resumen.costoPromedioPorKm | number:'1.0-0' }} }</strong>
+    <span class="summary-foot">por kilómetro recorrido</span>
+  </article>
+</section>

@@ -1,0 +1,21 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    match /combustible/{tanqueoId} {
+      allow read, delete: if autenticado()
+        && resource.data.uid == request.auth.uid;
+
+      allow create: if autenticado()
+        && request.resource.data.uid == request.auth.uid;
+
+      allow update: if autenticado()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid;
+    }
+  }
+}

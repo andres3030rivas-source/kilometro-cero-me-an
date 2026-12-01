@@ -1,0 +1,88 @@
+<main class="login-page">
+  <section class="login-intro" aria-labelledby="brand-title">
+    <a class="brand-lockup" routerLink="/login" aria-label="Kilómetro Cero, inicio">
+      <span class="brand-mark" aria-hidden="true">K<span>0</span></span>
+      <span>Kilómetro Cero</span>
+    </a>
+    <div class="intro-copy">
+      <p class="eyebrow">TU VEHÍCULO, EN CIFRAS</p>
+      <h1 id="brand-title">Cada carga cuenta.<br /><em>Cada kilómetro también.</em></h1>
+      <p class="intro-note">Lleva el pulso de tu consumo, tus recorridos y el costo real de moverte.</p>
+    </div>
+    <div class="intro-footnote">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Tu historial, privado y siempre a mano</span>
+    </div>
+    <div class="road-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+  </section>
+
+  <section class="login-panel" aria-labelledby="form-title">
+    <div class="login-form-wrap">
+      <p class="eyebrow">CONTROL DE COMBUSTIBLE</p>
+      <h2 id="form-title">{{ controller.modoRegistro() ? 'Crea tu cuenta' : 'Qué bueno verte' }}</h2>
+      <p class="form-intro">
+        {{ controller.modoRegistro() ? 'Empieza a registrar tus recorridos.' : 'Inicia sesión para revisar tu vehículo.' }}
+      </p>
+
+      <form [formGroup]="controller.formulario" (ngSubmit)="controller.enviarFormulario()" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="email">Correo electrónico</label>
+          <input
+            id="email"
+            class="form-control"
+            type="email"
+            autocomplete="email"
+            formControlName="email"
+            [class.is-invalid]="controller.formulario.controls.email.touched && controller.formulario.controls.email.invalid"
+            placeholder="tu@correo.com"
+          />
+          @if (controller.formulario.controls.email.touched && controller.formulario.controls.email.invalid) {
+            <div class="invalid-feedback">Escribe un correo electrónico válido.</div>
+          }
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label" for="password">Contraseña</label>
+          <input
+            id="password"
+            class="form-control"
+            type="password"
+            autocomplete="current-password"
+            formControlName="password"
+            [class.is-invalid]="controller.formulario.controls.password.touched && controller.formulario.controls.password.invalid"
+            placeholder="Mínimo 6 caracteres"
+          />
+          @if (controller.formulario.controls.password.touched && controller.formulario.controls.password.invalid) {
+            <div class="invalid-feedback">La contraseña debe tener al menos 6 caracteres.</div>
+          }
+        </div>
+
+        @if (controller.mensajeError()) {
+          <div class="alert alert-danger mt-3 mb-0" role="alert">{{ controller.mensajeError() }}</div>
+        }
+
+        <button class="btn btn-success w-100 primary-action mt-4" type="submit" [disabled]="controller.procesando()">
+          {{ controller.procesando() ? 'Un momento…' : controller.modoRegistro() ? 'Crear cuenta' : 'Iniciar sesión' }}
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>o continúa con</span></div>
+      <button class="btn btn-outline-dark w-100 google-action" type="button" (click)="controller.continuarConGoogle()" [disabled]="controller.procesando()">
+        <span class="google-mark" aria-hidden="true">G</span>
+        Continuar con Google
+      </button>
+      <button class="btn btn-outline-success w-100 google-action demo-action" type="button" (click)="controller.accesoRapidoDemo()" [disabled]="controller.procesando()">
+        Acceso rápido (demo)
+      </button>
+
+      <p class="switch-mode">
+        {{ controller.modoRegistro() ? '¿Ya tienes cuenta?' : '¿Primera vez por aquí?' }}
+        <button class="link-button" type="button" (click)="controller.alternarModo()">
+          {{ controller.modoRegistro() ? 'Inicia sesión' : 'Crear cuenta' }}
+        </button>
+      </p>
+      <p class="privacy-note">Al continuar, tus registros quedan asociados exclusivamente a tu cuenta.</p>
+    </div>
+    <footer class="login-footer">Kilómetro Cero <span>·</span> Control personal del vehículo</footer>
+  </section>
+</main>
