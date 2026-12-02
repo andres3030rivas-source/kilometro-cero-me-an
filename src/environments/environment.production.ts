@@ -1,7 +1,7 @@
 ﻿
 export const environment = {
   production: true,
-  apiUrl: 'URL_DE_RAILWAY/api',
+  apiUrl: 'https://kilometro-cero-me-an-production.up.railway.app/api',
   firebase: {
     apiKey: 'AIzaSyBnWBl80IEgMaDqm9RStgFvHQbsAyA62ew',
     authDomain: 'control-combustible-jhon.firebaseapp.com',
