@@ -1,6 +1,5 @@
-﻿
-export const environment = {
-  production: true,
+﻿export const environment = {
+  production:  false,
   apiUrl: 'https://kilometro-cero-me-an-production.up.railway.app/api',
   firebase: {
     apiKey: 'AIzaSyBnWBl80IEgMaDqm9RStgFvHQbsAyA62ew',

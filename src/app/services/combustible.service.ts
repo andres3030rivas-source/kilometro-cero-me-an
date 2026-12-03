@@ -1,10 +1,10 @@
 
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Auth } from '@angular/fire/auth';
 import { firstValueFrom, from, Observable, switchMap } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Tanqueo, TanqueoConId } from '../models/tanqueo.model';
+import { Auth, onAuthStateChanged } from '@angular/fire/auth';
 
 export interface ReporteUsuario {
   nombre: string;
@@ -39,19 +39,31 @@ export class CombustibleService {
   private readonly auth = inject(Auth);
   private readonly api = environment.apiUrl;
 
-  private async headers(): Promise<HttpHeaders> {
-    const user = this.auth.currentUser;
+private async headers(): Promise<HttpHeaders> {
+  let user = this.auth.currentUser;
 
-    if (!user) {
-      throw new Error('Se requiere una sesión autenticada.');
-    }
-
-    const token = await user.getIdToken();
-
-    return new HttpHeaders({
-      Authorization: `Bearer ${token}`
+  if (!user) {
+    user = await new Promise((resolve) => {
+      const unsubscribe = onAuthStateChanged(
+        this.auth,
+        (usuario) => {
+          unsubscribe();
+          resolve(usuario);
+        }
+      );
     });
   }
+
+  if (!user) {
+    throw new Error('Se requiere una sesión autenticada.');
+  }
+
+  const token = await user.getIdToken(true);
+
+  return new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+}
 
   reporte(): Observable<ReporteUsuario> {
     return from(this.headers()).pipe(
