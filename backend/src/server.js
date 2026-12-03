@@ -22,6 +22,18 @@ app.use(cors({
 }));
 
 app.use(express.json({ limit: '32kb' }));
+// Estado público de la aplicación para el frontend
+app.get('/api/status', (_req, res) => {
+  const suspended = process.env.APP_SUSPENDED === 'true';
+
+  res.json({
+    suspended,
+    message: suspended
+      ? 'Aplicación temporalmente suspendida'
+      : 'Aplicación disponible'
+  });
+});
+
 // Modo de mantenimiento controlado desde Railway
 app.use('/api', (req, res, next) => {
  if (
