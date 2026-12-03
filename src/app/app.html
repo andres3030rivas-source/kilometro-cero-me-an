@@ -1,1 +1,30 @@
-<router-outlet />
+
+@if (suspendida()) {
+  <main class="pantalla-mantenimiento">
+    <section class="contenido-mantenimiento">
+      <div class="icono-mantenimiento">
+        <span>🔧</span>
+      </div>
+
+      <h1>Aplicación temporalmente suspendida</h1>
+
+      <p>{{ mensaje() }}</p>
+
+      <p class="detalle-mantenimiento">
+        Estamos trabajando para restablecer el servicio.
+        Por favor, intenta ingresar más tarde.
+      </p>
+
+      <div class="indicador-estado">
+        <span class="punto-estado"></span>
+        Servicio temporalmente no disponible
+      </div>
+
+      <p class="nota-automatica">
+        Esta página se actualizará automáticamente.
+      </p>
+    </section>
+  </main>
+} @else {
+  <router-outlet />
+}

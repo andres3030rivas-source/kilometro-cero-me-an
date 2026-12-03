@@ -1,4 +1,93 @@
+
 :host {
-	display: block;
-	min-height: 100vh;
+  display: block;
+  min-height: 100vh;
+}
+
+.pantalla-mantenimiento {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  font-family: Arial, sans-serif;
+}
+
+.contenido-mantenimiento {
+  width: 100%;
+  max-width: 620px;
+  padding: 48px 32px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(15, 23, 42, 0.10);
+}
+
+.icono-mantenimiento {
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  border-radius: 50%;
+  background: #eff6ff;
+}
+
+.icono-mantenimiento span {
+  font-size: 42px;
+}
+
+.contenido-mantenimiento h1 {
+  margin-bottom: 16px;
+  color: #1e293b;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.contenido-mantenimiento > p {
+  color: #475569;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.detalle-mantenimiento {
+  margin-top: 12px;
+}
+
+.indicador-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border-radius: 30px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.punto-estado {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #dc2626;
+}
+
+.nota-automatica {
+  margin-top: 28px;
+  font-size: 13px !important;
+  color: #64748b !important;
+}
+
+@media (max-width: 576px) {
+  .contenido-mantenimiento {
+    padding: 36px 22px;
+  }
+
+  .contenido-mantenimiento h1 {
+    font-size: 23px;
+  }
 }
