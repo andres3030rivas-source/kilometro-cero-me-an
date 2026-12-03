@@ -22,6 +22,20 @@ app.use(cors({
 }));
 
 app.use(express.json({ limit: '32kb' }));
+// Modo de mantenimiento controlado desde Railway
+app.use('/api', (req, res, next) => {
+ if (
+  process.env.APP_SUSPENDED === 'true' &&
+  req.path !== '/health'
+) {
+    return res.status(503).json({
+      suspended: true,
+      message: 'Aplicación temporalmente suspendida'
+    });
+  }
+
+  next();
+});
 
 app.use('/api', rateLimit({
   windowMs: 15 * 60 * 1000,
